@@ -1,1332 +1,897 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Younes Ben El Malih — Fondateur de Nun-Labs. Conception de systèmes web métiers, portails de commande et tableaux de bord de gestion pour PME."
-    />
-    <title>Younes Ben El Malih | Nun-Labs — Systèmes Web Métiers</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Younes Ben El Malih — Fondateur de Nun-Labs. Conception de systèmes web métiers, portails de commande et tableaux de bord de gestion pour PME.">
+  <!-- Nun-Labs Inline SVG Favicon (Browser Tab Icon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Crect x='13.2' y='4.2' width='5.6' height='5.6' rx='1' transform='rotate(45 16 7)' fill='%2338BDF8'/%3E%3Cpath d='M7.5 14.5V18.5C7.5 23.3 11.3 27 16 27C20.7 27 24.5 23.3 24.5 18.5V13.5' fill='none' stroke='%2338BDF8' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Younes Ben El Malih | Nun-Labs — Systèmes Web Métiers</title>
 
-    <!-- Performance: Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <!-- Performance: Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-    <!-- Typography: Plus Jakarta Sans (FR/EN) & Cairo (AR) -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Typography: Plus Jakarta Sans (FR/EN) & Cairo (AR) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    />
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <style>
-      :root {
-        --bg-slate-deep: #0f172a;
-        --bg-slate-surface: #1e293b;
-        --bg-slate-elevated: #0b1120;
-        --border-subtle: #334155;
-        --text-crisp: #f1f5f9;
-        --text-muted-slate: #94a3b8;
-        --accent-sky: #38bdf8;
-        --accent-sky-hover: #0ea5e9;
-        --font-latin: "Plus Jakarta Sans", sans-serif;
-        --font-arabic: "Cairo", sans-serif;
-      }
+  <style>
+    :root {
+      --bg-slate-deep: #0F172A;
+      --bg-slate-surface: #1E293B;
+      --bg-slate-elevated: #0B1120;
+      --border-subtle: #334155;
+      --text-crisp: #F1F5F9;
+      --text-muted-slate: #94A3B8;
+      --accent-sky: #38BDF8;
+      --accent-sky-hover: #0EA5E9;
+      --font-latin: 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Cairo', sans-serif;
+    }
 
-      html {
-        scroll-behavior: smooth;
-      }
+    html {
+      scroll-behavior: smooth;
+    }
 
-      body {
-        font-family: var(--font-latin);
-        background-color: var(--bg-slate-deep);
-        color: var(--text-crisp);
-        line-height: 1.65;
-      }
+    body {
+      font-family: var(--font-latin);
+      background-color: var(--bg-slate-deep);
+      color: var(--text-crisp);
+      line-height: 1.65;
+    }
 
-      html[dir="rtl"] body {
-        font-family: var(--font-arabic);
-      }
+    html[dir="rtl"] body {
+      font-family: var(--font-arabic);
+    }
 
-      .navbar-custom {
-        background-color: rgba(15, 23, 42, 0.94);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border-subtle);
-      }
+    .navbar-custom {
+      background-color: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
 
-      .brand-accent {
-        color: var(--accent-sky);
-      }
+    .brand-accent {
+      color: var(--accent-sky);
+    }
+    /* Nun-Labs Brand Logo Container & Micro-Interaction */
+    .brand-logo-box {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(14, 165, 233, 0.05));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
 
-      .surface-card {
-        background-color: var(--bg-slate-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: 14px;
-        transition:
-          transform 0.22s ease,
-          border-color 0.22s ease,
-          box-shadow 0.22s ease;
-      }
+    .navbar-brand:hover .brand-logo-box {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+      transform: translateY(-1px);
+    }
 
-      .surface-card:hover {
-        transform: translateY(-4px);
-        border-color: var(--accent-sky);
-        box-shadow: 0 12px 28px -10px rgba(56, 189, 248, 0.15);
-      }
+    .nun-dot {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: 16px 7.2px;
+    }
 
-      .btn-sky {
-        background-color: var(--accent-sky);
-        color: #0f172a;
-        font-weight: 700;
-        border: none;
-        padding: 0.7rem 1.4rem;
-        border-radius: 8px;
-        transition: background-color 0.2s ease;
-      }
+    .navbar-brand:hover .nun-dot {
+      transform: translateY(-1.5px) scale(1.08);
+    }
 
-      .btn-sky:hover {
-        background-color: var(--accent-sky-hover);
-        color: #0f172a;
-      }
+    .surface-card {
+      background-color: var(--bg-slate-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
 
-      .btn-outline-slate {
-        background-color: transparent;
-        color: var(--text-crisp);
-        font-weight: 600;
-        border: 1px solid var(--border-subtle);
-        padding: 0.7rem 1.4rem;
-        border-radius: 8px;
-        transition: all 0.2s ease;
-      }
+    .surface-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-sky);
+      box-shadow: 0 12px 28px -10px rgba(56, 189, 248, 0.15);
+    }
 
-      .btn-outline-slate:hover {
-        border-color: var(--accent-sky);
-        color: var(--accent-sky);
-      }
+    .btn-sky {
+      background-color: var(--accent-sky);
+      color: #0F172A;
+      font-weight: 700;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
 
-      /* Language Switcher Pills */
-      .lang-switcher {
-        background-color: var(--bg-slate-elevated);
-        border: 1px solid var(--border-subtle);
-        border-radius: 8px;
-        padding: 2px;
-        display: inline-flex;
-        gap: 2px;
-      }
+    .btn-sky:hover {
+      background-color: var(--accent-sky-hover);
+      color: #0F172A;
+    }
 
-      .lang-btn {
-        background: transparent;
-        border: none;
-        color: var(--text-muted-slate);
-        font-size: 0.78rem;
-        font-weight: 700;
-        padding: 4px 9px;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: all 0.18s ease;
-      }
+    .btn-outline-slate {
+      background-color: transparent;
+      color: var(--text-crisp);
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
 
-      .lang-btn:hover {
-        color: var(--text-crisp);
-      }
+    .btn-outline-slate:hover {
+      border-color: var(--accent-sky);
+      color: var(--accent-sky);
+    }
 
-      .lang-btn.active {
-        background-color: var(--accent-sky);
-        color: #0f172a;
-      }
+    /* Language Switcher Pills */
+    .lang-switcher {
+      background-color: var(--bg-slate-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2px;
+      display: inline-flex;
+      gap: 2px;
+    }
 
-      .text-slate-muted {
-        color: var(--text-muted-slate);
-      }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted-slate);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
 
-      .hero-section {
-        background: radial-gradient(
-          circle at top right,
-          rgba(56, 189, 248, 0.09),
-          transparent 48%
-        );
-      }
+    .lang-btn:hover {
+      color: var(--text-crisp);
+    }
 
-      .icon-box {
-        width: 48px;
-        height: 48px;
-        background-color: rgba(56, 189, 248, 0.12);
-        color: var(--accent-sky);
-        border-radius: 10px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.4rem;
-      }
+    .lang-btn.active {
+      background-color: var(--accent-sky);
+      color: #0F172A;
+    }
 
-      .form-control-slate,
-      .form-select-slate {
-        background-color: var(--bg-slate-elevated);
-        border: 1px solid var(--border-subtle);
-        color: var(--text-crisp);
-        border-radius: 8px;
-        padding: 0.7rem 0.95rem;
-      }
+    .text-slate-muted {
+      color: var(--text-muted-slate);
+    }
 
-      .form-control-slate:focus,
-      .form-select-slate:focus {
-        background-color: var(--bg-slate-elevated);
-        color: var(--text-crisp);
-        border-color: var(--accent-sky);
-        box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
-      }
+    .hero-section {
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.09), transparent 48%);
+    }
 
-      .form-control-slate::placeholder {
-        color: #64748b;
-      }
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(56, 189, 248, 0.12);
+      color: var(--accent-sky);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
 
-      .modal-slate .modal-content {
-        background-color: var(--bg-slate-surface);
-        color: var(--text-crisp);
-        border: 1px solid var(--border-subtle);
-        border-radius: 14px;
-      }
+    .form-control-slate, .form-select-slate {
+      background-color: var(--bg-slate-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-crisp);
+      border-radius: 8px;
+      padding: 0.7rem 0.95rem;
+    }
 
-      .modal-slate .modal-header,
-      .modal-slate .modal-footer {
-        border-color: var(--border-subtle);
-      }
+    .form-control-slate:focus, .form-select-slate:focus {
+      background-color: var(--bg-slate-elevated);
+      color: var(--text-crisp);
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
+    }
 
-      .mockup-window {
-        background-color: var(--bg-slate-elevated);
-        border: 1px solid var(--border-subtle);
-        border-radius: 10px;
-        padding: 1rem;
-      }
-    </style>
-  </head>
-  <body>
-    <!-- 1. TRILINGUAL NAVBAR (FR Default | AR | EN) -->
-    <nav
-      class="navbar navbar-expand-md navbar-dark navbar-custom sticky-top py-3"
-    >
+    .form-control-slate::placeholder {
+      color: #64748B;
+    }
+
+    .modal-slate .modal-content {
+      background-color: var(--bg-slate-surface);
+      color: var(--text-crisp);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+    }
+
+    .modal-slate .modal-header, .modal-slate .modal-footer {
+      border-color: var(--border-subtle);
+    }
+
+    .mockup-window {
+      background-color: var(--bg-slate-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TRILINGUAL NAVBAR (FR Default | AR | EN) -->
+  <nav class="navbar navbar-expand-md navbar-dark navbar-custom sticky-top py-3">
+    <div class="container">
+<a class="navbar-brand d-inline-flex align-items-center gap-2 fw-bold fs-4" href="#">
+        <!-- Nun-Labs Kufic-Geometric "ن" Vector Emblem -->
+        <span class="brand-logo-box">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nun-Labs Emblem">
+            <defs>
+              <linearGradient id="nunGradPro" x1="7" y1="6" x2="25" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--accent-sky)"/>
+                <stop offset="100%" stop-color="var(--accent-sky-hover)"/>
+              </linearGradient>
+            </defs>
+<!-- Kufic Diamond Dot (True Polygon — immune to CSS transform overrides) -->
+            <polygon class="nun-dot" points="16,3.6 19.6,7.2 16,10.8 12.4,7.2" fill="var(--accent-sky)"/>
+            <!-- Asymmetric Calligraphic Bowl of Nun -->
+            <path d="M7.5 15V18.5C7.5 23.2 11.3 27 16 27C20.7 27 24.5 23.2 24.5 18.5V13.2"
+                  stroke="url(#nunGradPro)" stroke-width="3.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Nun<span class="brand-accent">-Labs</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-md-3">
+        <!-- 3-Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-md-2" id="mainNav">
+        <ul class="navbar-nav ms-auto me-md-3 gap-md-2">
+          <li class="nav-item"><a class="nav-link text-light" href="#about" data-i18n="nav_about">À propos</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="#solutions" data-i18n="nav_solutions">Solutions</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="#roadmap" data-i18n="nav_roadmap">Feuille de route</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="#inquiry" data-i18n="nav_contact">Demander un devis</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HERO HEADER SECTION (Credibility-Aligned Executive Positioning) -->
+  <header id="about" class="hero-section py-5 border-bottom border-secondary border-opacity-25">
+    <div class="container py-md-4">
+      <div class="row align-items-center">
+        <div class="col-lg-9">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background-color: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);">
+            <span class="rounded-circle" style="width: 8px; height: 8px; background-color: #38BDF8;"></span>
+            <small class="fw-semibold brand-accent" data-i18n="hero_badge">Ingénierie de Systèmes Web Métiers pour PME</small>
+          </div>
+
+          <h1 class="display-4 fw-extrabold mb-2" data-i18n="hero_name">Younes Ben El Malih</h1>
+          <h2 class="h4 fw-semibold text-slate-muted mb-4">
+            <span data-i18n="hero_role_prefix">Fondateur de</span> <span class="text-white">Nun-Labs</span> &nbsp;|&nbsp;
+            <span class="brand-accent" data-i18n="hero_role_title">Concepteur de Solutions Web &amp; Outils de Gestion</span>
+          </h2>
+
+          <p class="lead text-slate-muted mb-4" style="max-width: 760px;" data-i18n="hero_bio">
+            Je me consacre à la conception d'applications web pragmatiques orientées performance, destinées à remplacer les fichiers Excel dispersés et les tâches manuelles au sein des cliniques, restaurants et PME — en alliant HTML5, Bootstrap 5, JavaScript, PHP, MySQL et Laravel à l'ingénierie assistée par l'IA.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#inquiry" class="btn btn-sky">
+              <i class="bi bi-rocket-takeoff me-1"></i>
+              <span data-i18n="hero_cta_primary">Démarrer un projet sur mesure</span>
+            </a>
+            <a href="#solutions" class="btn btn-outline-slate">
+              <span data-i18n="hero_cta_secondary">Découvrir les solutions</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. CORE BUSINESS SOLUTIONS -->
+    <section id="solutions" class="py-5">
+      <div class="container py-md-3">
+        <div class="mb-5">
+          <span class="text-uppercase fw-bold small brand-accent" data-i18n="sol_eyebrow">Domaines d'intervention</span>
+          <h2 class="h2 fw-bold mt-1" data-i18n="sol_title">Solutions Web Métiers</h2>
+          <p class="text-slate-muted mb-0" data-i18n="sol_subtitle">Cliquez sur « Aperçu interactif » pour explorer une maquette fonctionnelle de chaque interface.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Card 1 -->
+          <div class="col-md-4">
+            <article class="surface-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="icon-box"><i class="bi bi-shop"></i></div>
+                <button type="button" class="btn btn-sm btn-outline-slate py-1 px-2" data-bs-toggle="modal" data-bs-target="#modalRestaurant">
+                  <i class="bi bi-eye me-1"></i><span data-i18n="btn_preview">Aperçu interactif</span>
+                </button>
+              </div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="card1_title">Restauration &amp; Commerce</h3>
+              <p class="text-slate-muted small flex-grow-1 mb-3" data-i18n="card1_desc">
+                Menus digitaux optimisés pour la conversion, parcours de réservation fluides et portails de commande en temps réel pour fidéliser votre clientèle locale.
+              </p>
+              <div class="pt-2 border-top border-secondary border-opacity-25">
+                <span class="badge bg-dark text-info border border-secondary">HTML5</span>
+                <span class="badge bg-dark text-info border border-secondary">Bootstrap 5</span>
+                <span class="badge bg-dark text-info border border-secondary">JavaScript</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-md-4">
+            <article class="surface-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
+                <button type="button" class="btn btn-sm btn-outline-slate py-1 px-2" data-bs-toggle="modal" data-bs-target="#modalClinic">
+                  <i class="bi bi-eye me-1"></i><span data-i18n="btn_preview">Aperçu interactif</span>
+                </button>
+              </div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="card2_title">Cliniques &amp; Tableaux de Bord</h3>
+              <p class="text-slate-muted small flex-grow-1 mb-3" data-i18n="card2_desc">
+                Interfaces d'administration claires offrant aux dirigeants et cabinets médicaux une visibilité instantanée sur les rendez-vous, les stocks et les dossiers clients.
+              </p>
+              <div class="pt-2 border-top border-secondary border-opacity-25">
+                <span class="badge bg-dark text-info border border-secondary">UI/UX Métiers</span>
+                <span class="badge bg-dark text-info border border-secondary">Gestion d'agenda</span>
+                <span class="badge bg-dark text-info border border-secondary">Contrôle d'accès</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-md-4">
+            <article class="surface-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="icon-box"><i class="bi bi-database-gear"></i></div>
+                <button type="button" class="btn btn-sm btn-outline-slate py-1 px-2" data-bs-toggle="modal" data-bs-target="#modalLaravel">
+                  <i class="bi bi-eye me-1"></i><span data-i18n="btn_preview">Aperçu interactif</span>
+                </button>
+              </div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="card3_title">Architecture Laravel &amp; IA</h3>
+              <p class="text-slate-muted small flex-grow-1 mb-3" data-i18n="card3_desc">
+                Conception de bases de données MySQL et logique serveur sécurisée sous PHP 8 et Laravel, accélérée par des flux d'ingénierie assistés par IA.
+              </p>
+              <div class="pt-2 border-top border-secondary border-opacity-25">
+                <span class="badge bg-dark text-info border border-secondary">PHP 8.3</span>
+                <span class="badge bg-dark text-info border border-secondary">Laravel 13</span>
+                <span class="badge bg-dark text-info border border-secondary">MySQL 8.4</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIVE SYSTEMS ROADMAP -->
+    <section id="roadmap" class="py-3">
       <div class="container">
-        <a class="navbar-brand fw-bold fs-4" href="#">
-          Nun<span class="brand-accent">-Labs</span>
-        </a>
-
-        <div class="d-flex align-items-center gap-2 order-md-3">
-          <!-- 3-Language Switcher -->
-          <div
-            class="lang-switcher"
-            role="group"
-            aria-label="Language Selector"
-          >
-            <button type="button" class="lang-btn active" data-lang="fr">
-              FR
-            </button>
-            <button type="button" class="lang-btn" data-lang="ar">عربي</button>
-            <button type="button" class="lang-btn" data-lang="en">EN</button>
-          </div>
-
-          <button
-            class="navbar-toggler border-secondary"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#mainNav"
-            aria-controls="mainNav"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-        </div>
-
-        <div class="collapse navbar-collapse order-md-2" id="mainNav">
-          <ul class="navbar-nav ms-auto me-md-3 gap-md-2">
-            <li class="nav-item">
-              <a class="nav-link text-light" href="#about" data-i18n="nav_about"
-                >À propos</a
-              >
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link text-light"
-                href="#solutions"
-                data-i18n="nav_solutions"
-                >Solutions</a
-              >
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link text-light"
-                href="#roadmap"
-                data-i18n="nav_roadmap"
-                >Feuille de route</a
-              >
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link text-light"
-                href="#inquiry"
-                data-i18n="nav_contact"
-                >Demander un devis</a
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
-    <!-- 2. HERO HEADER SECTION (Credibility-Aligned Executive Positioning) -->
-    <header
-      id="about"
-      class="hero-section py-5 border-bottom border-secondary border-opacity-25"
-    >
-      <div class="container py-md-4">
-        <div class="row align-items-center">
-          <div class="col-lg-9">
-            <div
-              class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
-              style="
-                background-color: rgba(56, 189, 248, 0.1);
-                border: 1px solid rgba(56, 189, 248, 0.3);
-              "
-            >
-              <span
-                class="rounded-circle"
-                style="width: 8px; height: 8px; background-color: #38bdf8"
-              ></span>
-              <small class="fw-semibold brand-accent" data-i18n="hero_badge"
-                >Ingénierie de Systèmes Web Métiers pour PME</small
-              >
+        <div class="surface-card p-4">
+          <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+            <div>
+              <h2 class="h6 fw-bold text-uppercase brand-accent mb-1">
+                <i class="bi bi-kanban me-2"></i><span data-i18n="road_title">Feuille de Route des Déploiements</span>
+              </h2>
+              <p class="small text-slate-muted mb-0" data-i18n="road_sub">Systèmes commerciaux Nun-Labs en cours de réalisation :</p>
             </div>
 
-            <h1 class="display-4 fw-extrabold mb-2" data-i18n="hero_name">
-              Younes Ben El Malih
-            </h1>
-            <h2 class="h4 fw-semibold text-slate-muted mb-4">
-              <span data-i18n="hero_role_prefix">Fondateur de</span>
-              <span class="text-white">Nun-Labs</span> &nbsp;|&nbsp;
-              <span class="brand-accent" data-i18n="hero_role_title"
-                >Concepteur de Solutions Web &amp; Outils de Gestion</span
-              >
-            </h2>
-
-            <p
-              class="lead text-slate-muted mb-4"
-              style="max-width: 760px"
-              data-i18n="hero_bio"
-            >
-              Je me consacre à la conception d'applications web pragmatiques
-              orientées performance, destinées à remplacer les fichiers Excel
-              dispersés et les tâches manuelles au sein des cliniques,
-              restaurants et PME — en alliant HTML5, Bootstrap 5, JavaScript,
-              PHP, MySQL et Laravel à l'ingénierie assistée par l'IA.
-            </p>
-
-            <div class="d-flex flex-wrap gap-3">
-              <a href="#inquiry" class="btn btn-sky">
-                <i class="bi bi-rocket-takeoff me-1"></i>
-                <span data-i18n="hero_cta_primary"
-                  >Démarrer un projet sur mesure</span
-                >
-              </a>
-              <a href="#solutions" class="btn btn-outline-slate">
-                <span data-i18n="hero_cta_secondary"
-                  >Découvrir les solutions</span
-                >
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <!-- 3. CORE BUSINESS SOLUTIONS -->
-      <section id="solutions" class="py-5">
-        <div class="container py-md-3">
-          <div class="mb-5">
-            <span
-              class="text-uppercase fw-bold small brand-accent"
-              data-i18n="sol_eyebrow"
-              >Domaines d'intervention</span
-            >
-            <h2 class="h2 fw-bold mt-1" data-i18n="sol_title">
-              Solutions Web Métiers
-            </h2>
-            <p class="text-slate-muted mb-0" data-i18n="sol_subtitle">
-              Cliquez sur « Aperçu interactif » pour explorer une maquette
-              fonctionnelle de chaque interface.
-            </p>
-          </div>
-
-          <div class="row g-4">
-            <!-- Card 1 -->
-            <div class="col-md-4">
-              <article class="surface-card p-4 h-100 d-flex flex-column">
-                <div
-                  class="d-flex justify-content-between align-items-start mb-3"
-                >
-                  <div class="icon-box"><i class="bi bi-shop"></i></div>
-                  <button
-                    type="button"
-                    class="btn btn-sm btn-outline-slate py-1 px-2"
-                    data-bs-toggle="modal"
-                    data-bs-target="#modalRestaurant"
-                  >
-                    <i class="bi bi-eye me-1"></i
-                    ><span data-i18n="btn_preview">Aperçu interactif</span>
-                  </button>
-                </div>
-                <h3 class="h5 fw-bold mb-2" data-i18n="card1_title">
-                  Restauration &amp; Commerce
-                </h3>
-                <p
-                  class="text-slate-muted small flex-grow-1 mb-3"
-                  data-i18n="card1_desc"
-                >
-                  Menus digitaux optimisés pour la conversion, parcours de
-                  réservation fluides et portails de commande en temps réel pour
-                  fidéliser votre clientèle locale.
-                </p>
-                <div class="pt-2 border-top border-secondary border-opacity-25">
-                  <span class="badge bg-dark text-info border border-secondary"
-                    >HTML5</span
-                  >
-                  <span class="badge bg-dark text-info border border-secondary"
-                    >Bootstrap 5</span
-                  >
-                  <span class="badge bg-dark text-info border border-secondary"
-                    >JavaScript</span
-                  >
-                </div>
-              </article>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="col-md-4">
-              <article class="surface-card p-4 h-100 d-flex flex-column">
-                <div
-                  class="d-flex justify-content-between align-items-start mb-3"
-                >
-                  <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
-                  <button
-                    type="button"
-                    class="btn btn-sm btn-outline-slate py-1 px-2"
-                    data-bs-toggle="modal"
-                    data-bs-target="#modalClinic"
-                  >
-                    <i class="bi bi-eye me-1"></i
-                    ><span data-i18n="btn_preview">Aperçu interactif</span>
-                  </button>
-                </div>
-                <h3 class="h5 fw-bold mb-2" data-i18n="card2_title">
-                  Cliniques &amp; Tableaux de Bord
-                </h3>
-                <p
-                  class="text-slate-muted small flex-grow-1 mb-3"
-                  data-i18n="card2_desc"
-                >
-                  Interfaces d'administration claires offrant aux dirigeants et
-                  cabinets médicaux une visibilité instantanée sur les
-                  rendez-vous, les stocks et les dossiers clients.
-                </p>
-                <div class="pt-2 border-top border-secondary border-opacity-25">
-                  <span class="badge bg-dark text-info border border-secondary"
-                    >UI/UX Métiers</span
-                  >
-                  <span class="badge bg-dark text-info border border-secondary"
-                    >Gestion d'agenda</span
-                  >
-                  <span class="badge bg-dark text-info border border-secondary"
-                    >Contrôle d'accès</span
-                  >
-                </div>
-              </article>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="col-md-4">
-              <article class="surface-card p-4 h-100 d-flex flex-column">
-                <div
-                  class="d-flex justify-content-between align-items-start mb-3"
-                >
-                  <div class="icon-box">
-                    <i class="bi bi-database-gear"></i>
-                  </div>
-                  <button
-                    type="button"
-                    class="btn btn-sm btn-outline-slate py-1 px-2"
-                    data-bs-toggle="modal"
-                    data-bs-target="#modalLaravel"
-                  >
-                    <i class="bi bi-eye me-1"></i
-                    ><span data-i18n="btn_preview">Aperçu interactif</span>
-                  </button>
-                </div>
-                <h3 class="h5 fw-bold mb-2" data-i18n="card3_title">
-                  Architecture Laravel &amp; IA
-                </h3>
-                <p
-                  class="text-slate-muted small flex-grow-1 mb-3"
-                  data-i18n="card3_desc"
-                >
-                  Conception de bases de données MySQL et logique serveur
-                  sécurisée sous PHP 8 et Laravel, accélérée par des flux
-                  d'ingénierie assistés par IA.
-                </p>
-                <div class="pt-2 border-top border-secondary border-opacity-25">
-                  <span class="badge bg-dark text-info border border-secondary"
-                    >PHP 8.3</span
-                  >
-                  <span class="badge bg-dark text-info border border-secondary"
-                    >Laravel 13</span
-                  >
-                  <span class="badge bg-dark text-info border border-secondary"
-                    >MySQL 8.4</span
-                  >
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. LIVE SYSTEMS ROADMAP -->
-      <section id="roadmap" class="py-3">
-        <div class="container">
-          <div class="surface-card p-4">
-            <div
-              class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3"
-            >
-              <div>
-                <h2 class="h6 fw-bold text-uppercase brand-accent mb-1">
-                  <i class="bi bi-kanban me-2"></i
-                  ><span data-i18n="road_title"
-                    >Feuille de Route des Déploiements</span
-                  >
-                </h2>
-                <p class="small text-slate-muted mb-0" data-i18n="road_sub">
-                  Systèmes commerciaux Nun-Labs en cours de réalisation :
-                </p>
+            <div class="d-flex flex-wrap gap-2">
+              <div class="badge bg-dark border border-secondary p-2 px-3 d-inline-flex align-items-center gap-2 text-light">
+                <span class="rounded-circle bg-warning" style="width: 8px; height: 8px;"></span>
+                <span data-i18n="road_item1">01. Portail Restauration (En cours)</span>
               </div>
-
-              <div class="d-flex flex-wrap gap-2">
-                <div
-                  class="badge bg-dark border border-secondary p-2 px-3 d-inline-flex align-items-center gap-2 text-light"
-                >
-                  <span
-                    class="rounded-circle bg-warning"
-                    style="width: 8px; height: 8px"
-                  ></span>
-                  <span data-i18n="road_item1"
-                    >01. Portail Restauration (En cours)</span
-                  >
-                </div>
-                <div
-                  class="badge bg-dark border border-secondary p-2 px-3 d-inline-flex align-items-center gap-2 text-light"
-                >
-                  <span
-                    class="rounded-circle bg-info"
-                    style="width: 8px; height: 8px"
-                  ></span>
-                  <span data-i18n="road_item2"
-                    >02. Tableau de Bord Clinique (Planifié)</span
-                  >
-                </div>
-                <div
-                  class="badge bg-dark border border-secondary p-2 px-3 d-inline-flex align-items-center gap-2 text-light"
-                >
-                  <span
-                    class="rounded-circle bg-secondary"
-                    style="width: 8px; height: 8px"
-                  ></span>
-                  <span data-i18n="road_item3"
-                    >03. Système de Gestion Laravel (À venir)</span
-                  >
-                </div>
+              <div class="badge bg-dark border border-secondary p-2 px-3 d-inline-flex align-items-center gap-2 text-light">
+                <span class="rounded-circle bg-info" style="width: 8px; height: 8px;"></span>
+                <span data-i18n="road_item2">02. Tableau de Bord Clinique (Planifié)</span>
+              </div>
+              <div class="badge bg-dark border border-secondary p-2 px-3 d-inline-flex align-items-center gap-2 text-light">
+                <span class="rounded-circle bg-secondary" style="width: 8px; height: 8px;"></span>
+                <span data-i18n="road_item3">03. Système de Gestion Laravel (À venir)</span>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 5. LEAD-CAPTURE FORM WITH DIRECT GMAIL WEB DISPATCH -->
-      <section id="inquiry" class="py-5">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-lg-8">
-              <div class="surface-card p-4 p-md-5">
-                <div class="mb-4">
-                  <span
-                    class="text-uppercase fw-bold small brand-accent"
-                    data-i18n="form_eyebrow"
-                    >Lancer un projet</span
-                  >
-                  <h2 class="h3 fw-bold mt-1" data-i18n="form_title">
-                    Cadrage de Votre Système Web
-                  </h2>
-                  <p class="text-slate-muted small mb-0" data-i18n="form_sub">
-                    Décrivez vos besoins opérationnels ci-dessous pour générer
-                    une fiche de cadrage prête à envoyer via Gmail.
-                  </p>
-                </div>
+    <!-- 5. LEAD-CAPTURE FORM WITH DIRECT GMAIL WEB DISPATCH -->
+    <section id="inquiry" class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="surface-card p-4 p-md-5">
+              <div class="mb-4">
+                <span class="text-uppercase fw-bold small brand-accent" data-i18n="form_eyebrow">Lancer un projet</span>
+                <h2 class="h3 fw-bold mt-1" data-i18n="form_title">Cadrage de Votre Système Web</h2>
+                <p class="text-slate-muted small mb-0" data-i18n="form_sub">
+                  Décrivez vos besoins opérationnels ci-dessous pour générer une fiche de cadrage prête à envoyer via Gmail.
+                </p>
+              </div>
 
-                <form id="leadCaptureForm" novalidate>
-                  <div class="row g-3">
-                    <div class="col-md-6">
-                      <label
-                        for="clientName"
-                        class="form-label small fw-semibold"
-                        data-i18n="lbl_name"
-                        >Nom complet *</label
-                      >
-                      <input
-                        type="text"
-                        id="clientName"
-                        class="form-control form-control-slate"
-                        required
-                        minlength="2"
-                        placeholder="Ex. Dr. Karim Alami"
-                      />
-                    </div>
-
-                    <div class="col-md-6">
-                      <label
-                        for="businessType"
-                        class="form-label small fw-semibold"
-                        data-i18n="lbl_sector"
-                        >Secteur d'activité *</label
-                      >
-                      <select
-                        id="businessType"
-                        class="form-select form-select-slate"
-                        required
-                      >
-                        <option
-                          value="Clinique / Cabinet Médical"
-                          data-i18n="opt_clinic"
-                        >
-                          Clinique / Cabinet Médical
-                        </option>
-                        <option
-                          value="Restaurant / Café"
-                          data-i18n="opt_restaurant"
-                        >
-                          Restaurant / Café
-                        </option>
-                        <option
-                          value="Commerce / Boutique en ligne"
-                          data-i18n="opt_retail"
-                        >
-                          Commerce / Boutique en ligne
-                        </option>
-                        <option
-                          value="Tableau de bord sur mesure"
-                          data-i18n="opt_custom"
-                        >
-                          Tableau de bord sur mesure
-                        </option>
-                      </select>
-                    </div>
-
-                    <div class="col-md-6">
-                      <label
-                        for="clientWhatsapp"
-                        class="form-label small fw-semibold"
-                        data-i18n="lbl_phone"
-                        >Numéro WhatsApp / Téléphone *</label
-                      >
-                      <input
-                        type="tel"
-                        id="clientWhatsapp"
-                        class="form-control form-control-slate"
-                        required
-                        placeholder="+212 6XX-XXXXXX"
-                      />
-                    </div>
-
-                    <div class="col-md-6">
-                      <label
-                        for="projectTimeline"
-                        class="form-label small fw-semibold"
-                        data-i18n="lbl_timeline"
-                        >Échéance souhaitée</label
-                      >
-                      <select
-                        id="projectTimeline"
-                        class="form-select form-select-slate"
-                      >
-                        <option
-                          value="Prioritaire (2 à 3 semaines)"
-                          data-i18n="opt_urgent"
-                        >
-                          Prioritaire (2 à 3 semaines)
-                        </option>
-                        <option
-                          value="Standard (1 à 2 mois)"
-                          data-i18n="opt_standard"
-                        >
-                          Standard (1 à 2 mois)
-                        </option>
-                        <option
-                          value="Étude et conseil"
-                          data-i18n="opt_planning"
-                        >
-                          Étude et conseil
-                        </option>
-                      </select>
-                    </div>
-
-                    <div class="col-12">
-                      <label
-                        for="projectDetails"
-                        class="form-label small fw-semibold"
-                        data-i18n="lbl_details"
-                        >Processus actuel et fonctionnalités souhaitées *</label
-                      >
-                      <textarea
-                        id="projectDetails"
-                        rows="3"
-                        class="form-control form-control-slate"
-                        required
-                        minlength="10"
-                        placeholder="Précisez les tâches à automatiser (prise de rendez-vous, menu digital, suivi de stock)..."
-                      ></textarea>
-                    </div>
-
-                    <div
-                      class="col-12 pt-2 d-flex flex-wrap align-items-center justify-content-between gap-3"
-                    >
-                      <button type="submit" class="btn btn-sky">
-                        <i class="bi bi-check2-square me-1"></i>
-                        <span data-i18n="btn_generate_brief"
-                          >Préparer la demande</span
-                        >
-                      </button>
-
-                      <button
-                        id="quickCopyEmailBtn"
-                        type="button"
-                        class="btn btn-sm btn-outline-slate"
-                      >
-                        <i class="bi bi-clipboard me-1"></i>
-                        <span>nunlabs.ma@gmail.com</span>
-                      </button>
-                    </div>
+              <form id="leadCaptureForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="clientName" class="form-label small fw-semibold" data-i18n="lbl_name">Nom complet *</label>
+                    <input type="text" id="clientName" class="form-control form-control-slate" required minlength="2" placeholder="Ex. Dr. Karim Alami">
                   </div>
-                </form>
 
-                <!-- Validation Error Alert -->
-                <div
-                  id="formErrorAlert"
-                  class="alert alert-danger mt-3 d-none small"
-                  role="alert"
-                ></div>
-
-                <!-- XSS-Safe Confirmation & Direct Gmail Web Dispatch -->
-                <div id="formSuccessCard" class="mockup-window mt-4 d-none">
-                  <div
-                    class="d-flex align-items-center gap-2 text-info fw-bold mb-2"
-                  >
-                    <i class="bi bi-shield-check fs-5"></i>
-                    <span data-i18n="brief_ready_title"
-                      >Fiche de cadrage prête pour l'envoi !</span
-                    >
+                  <div class="col-md-6">
+                    <label for="businessType" class="form-label small fw-semibold" data-i18n="lbl_sector">Secteur d'activité *</label>
+                    <select id="businessType" class="form-select form-select-slate" required>
+                      <option value="Clinique / Cabinet Médical" data-i18n="opt_clinic">Clinique / Cabinet Médical</option>
+                      <option value="Restaurant / Café" data-i18n="opt_restaurant">Restaurant / Café</option>
+                      <option value="Commerce / Boutique en ligne" data-i18n="opt_retail">Commerce / Boutique en ligne</option>
+                      <option value="Tableau de bord sur mesure" data-i18n="opt_custom">Tableau de bord sur mesure</option>
+                    </select>
                   </div>
-                  <pre
-                    id="formattedBriefOutput"
-                    class="small text-light bg-dark p-3 rounded border border-secondary mb-3"
-                    style="white-space: pre-wrap; font-family: inherit"
-                  ></pre>
-                  <div class="d-flex flex-wrap gap-2">
-                    <!-- Opens Gmail Web directly in a new tab -->
-                    <a
-                      id="gmailWebDispatchBtn"
-                      href="#"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-sm btn-sky"
-                    >
-                      <i class="bi bi-google me-1"></i>
-                      <span data-i18n="btn_dispatch_gmail"
-                        >Envoyer via Gmail</span
-                      >
-                    </a>
-                    <!-- Fallback for mobile mail apps -->
-                    <a
-                      id="defaultMailDispatchBtn"
-                      href="#"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-sm btn-outline-slate"
-                    >
-                      <i class="bi bi-envelope me-1"></i>
-                      <span data-i18n="btn_dispatch_app">App Messagerie</span>
-                    </a>
-                    <button
-                      id="copyBriefBtn"
-                      type="button"
-                      class="btn btn-sm btn-outline-slate"
-                    >
-                      <i class="bi bi-clipboard-check me-1"></i>
-                      <span data-i18n="btn_copy_brief">Copier</span>
+
+                  <div class="col-md-6">
+                    <label for="clientWhatsapp" class="form-label small fw-semibold" data-i18n="lbl_phone">Numéro WhatsApp / Téléphone *</label>
+                    <input type="tel" id="clientWhatsapp" class="form-control form-control-slate" required placeholder="+212 6XX-XXXXXX">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="projectTimeline" class="form-label small fw-semibold" data-i18n="lbl_timeline">Échéance souhaitée</label>
+                    <select id="projectTimeline" class="form-select form-select-slate">
+                      <option value="Prioritaire (2 à 3 semaines)" data-i18n="opt_urgent">Prioritaire (2 à 3 semaines)</option>
+                      <option value="Standard (1 à 2 mois)" data-i18n="opt_standard">Standard (1 à 2 mois)</option>
+                      <option value="Étude et conseil" data-i18n="opt_planning">Étude et conseil</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="projectDetails" class="form-label small fw-semibold" data-i18n="lbl_details">Processus actuel et fonctionnalités souhaitées *</label>
+                    <textarea id="projectDetails" rows="3" class="form-control form-control-slate" required minlength="10" placeholder="Précisez les tâches à automatiser (prise de rendez-vous, menu digital, suivi de stock)..."></textarea>
+                  </div>
+
+                  <div class="col-12 pt-2 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <button type="submit" class="btn btn-sky">
+                      <i class="bi bi-check2-square me-1"></i>
+                      <span data-i18n="btn_generate_brief">Préparer la demande</span>
+                    </button>
+
+                    <button id="quickCopyEmailBtn" type="button" class="btn btn-sm btn-outline-slate">
+                      <i class="bi bi-clipboard me-1"></i>
+                      <span>nunlabs.ma@gmail.com</span>
                     </button>
                   </div>
                 </div>
+              </form>
+
+              <!-- Validation Error Alert -->
+              <div id="formErrorAlert" class="alert alert-danger mt-3 d-none small" role="alert"></div>
+
+              <!-- XSS-Safe Confirmation & Direct Gmail Web Dispatch -->
+              <div id="formSuccessCard" class="mockup-window mt-4 d-none">
+                <div class="d-flex align-items-center gap-2 text-info fw-bold mb-2">
+                  <i class="bi bi-shield-check fs-5"></i>
+                  <span data-i18n="brief_ready_title">Fiche de cadrage prête pour l'envoi !</span>
+                </div>
+                <pre id="formattedBriefOutput" class="small text-light bg-dark p-3 rounded border border-secondary mb-3" style="white-space: pre-wrap; font-family: inherit;"></pre>
+                <div class="d-flex flex-wrap gap-2">
+                  <!-- Opens Gmail Web directly in a new tab -->
+                  <a id="gmailWebDispatchBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky">
+                    <i class="bi bi-google me-1"></i>
+                    <span data-i18n="btn_dispatch_gmail">Envoyer via Gmail</span>
+                  </a>
+                  <!-- Fallback for mobile mail apps -->
+                  <a id="defaultMailDispatchBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-slate">
+                    <i class="bi bi-envelope me-1"></i>
+                    <span data-i18n="btn_dispatch_app">App Messagerie</span>
+                  </a>
+                  <button id="copyBriefBtn" type="button" class="btn btn-sm btn-outline-slate">
+                    <i class="bi bi-clipboard-check me-1"></i>
+                    <span data-i18n="btn_copy_brief">Copier</span>
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- 6. FOOTER -->
-    <footer class="mt-4 py-4 border-top border-secondary border-opacity-25">
-      <div class="container">
-        <div
-          class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3"
-        >
-          <p class="small text-slate-muted mb-0">
-            &copy; 2026
-            <strong class="text-light">Younes Ben El Malih</strong> /
-            <span class="brand-accent">Nun-Labs</span>.
-            <span data-i18n="footer_rights">Tous droits réservés.</span>
-          </p>
-
-          <div class="d-flex gap-3">
-            <a
-              href="https://github.com/Nun-Labs"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-slate-muted text-decoration-none small"
-            >
-              <i class="bi bi-github me-1"></i>GitHub
-            </a>
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=nunlabs.ma@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-slate-muted text-decoration-none small"
-            >
-              <i class="bi bi-envelope me-1"></i>nunlabs.ma@gmail.com
-            </a>
           </div>
         </div>
       </div>
-    </footer>
+    </section>
+  </main>
 
-    <!-- 7. INTERACTIVE SOLUTION PREVIEW MODALS -->
-    <!-- Modal 1: Restaurant -->
-    <div
-      class="modal fade modal-slate"
-      id="modalRestaurant"
-      tabindex="-1"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title fw-bold">
-              <i class="bi bi-shop brand-accent me-2"></i
-              ><span data-i18n="card1_title">Restauration &amp; Commerce</span>
-            </h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <div class="mockup-window mb-3">
-              <div
-                class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-2 mb-2"
-              >
-                <span class="badge bg-success">Commande #104</span>
-                <small class="text-slate-muted">Table 04 • Menu QR</small>
-              </div>
-              <div class="d-flex justify-content-between small py-1">
-                <span>2x Menu Tajine Signature</span>
-                <span class="fw-bold text-info">180 MAD</span>
-              </div>
-              <div class="d-flex justify-content-between small py-1">
-                <span>1x Citronnade Menthe Fraîche</span>
-                <span class="fw-bold text-info">25 MAD</span>
-              </div>
-              <div
-                class="border-top border-secondary mt-2 pt-2 d-flex justify-content-between fw-bold"
-              >
-                <span>Total</span>
-                <span class="brand-accent">205 MAD</span>
-              </div>
-            </div>
-            <p class="small text-slate-muted mb-0" data-i18n="modal1_note">
-              Commande directe par QR code, suivi de préparation en cuisine et
-              export comptable journalier.
-            </p>
-          </div>
+  <!-- 6. FOOTER -->
+  <footer class="mt-4 py-4 border-top border-secondary border-opacity-25">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+        <p class="small text-slate-muted mb-0">
+          &copy; 2026 <strong class="text-light">Younes Ben El Malih</strong> / <span class="brand-accent">Nun-Labs</span>. <span data-i18n="footer_rights">Tous droits réservés.</span>
+        </p>
+
+        <div class="d-flex gap-3">
+          <a href="https://github.com/Nun-Labs" target="_blank" rel="noopener noreferrer" class="text-slate-muted text-decoration-none small">
+            <i class="bi bi-github me-1"></i>GitHub
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nunlabs.ma@gmail.com" target="_blank" rel="noopener noreferrer" class="text-slate-muted text-decoration-none small">
+            <i class="bi bi-envelope me-1"></i>nunlabs.ma@gmail.com
+          </a>
         </div>
       </div>
     </div>
+  </footer>
 
-    <!-- Modal 2: Clinic -->
-    <div
-      class="modal fade modal-slate"
-      id="modalClinic"
-      tabindex="-1"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title fw-bold">
-              <i class="bi bi-heart-pulse brand-accent me-2"></i
-              ><span data-i18n="card2_title"
-                >Cliniques &amp; Tableaux de Bord</span
-              >
-            </h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <div class="mockup-window mb-3">
-              <div class="row g-2 text-center mb-3">
-                <div class="col-4">
-                  <div class="p-2 bg-dark rounded border border-secondary">
-                    <div class="fw-bold text-info">18</div>
-                    <small class="text-slate-muted">RDV Jour</small>
-                  </div>
-                </div>
-                <div class="col-4">
-                  <div class="p-2 bg-dark rounded border border-secondary">
-                    <div class="fw-bold text-warning">3</div>
-                    <small class="text-slate-muted">En attente</small>
-                  </div>
-                </div>
-                <div class="col-4">
-                  <div class="p-2 bg-dark rounded border border-secondary">
-                    <div class="fw-bold text-success">15</div>
-                    <small class="text-slate-muted">Clôturés</small>
-                  </div>
-                </div>
-              </div>
-              <div
-                class="small d-flex justify-content-between align-items-center py-1 border-bottom border-secondary"
-              >
-                <span>09:30 — Dossier #409 (Consultation)</span>
-                <span class="badge bg-info text-dark">Confirmé</span>
-              </div>
-              <div
-                class="small d-flex justify-content-between align-items-center pt-2"
-              >
-                <span>10:15 — Dossier #410 (Contrôle)</span>
-                <span class="badge bg-warning text-dark">Accueil</span>
-              </div>
+  <!-- 7. INTERACTIVE SOLUTION PREVIEW MODALS -->
+  <!-- Modal 1: Restaurant -->
+  <div class="modal fade modal-slate" id="modalRestaurant" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-shop brand-accent me-2"></i><span data-i18n="card1_title">Restauration &amp; Commerce</span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mockup-window mb-3">
+            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-2 mb-2">
+              <span class="badge bg-success">Commande #104</span>
+              <small class="text-slate-muted">Table 04 • Menu QR</small>
             </div>
-            <p class="small text-slate-muted mb-0" data-i18n="modal2_note">
-              Gestion des accès par rôle (médecin / secrétariat) avec détection
-              automatique des conflits horaires.
-            </p>
+            <div class="d-flex justify-content-between small py-1">
+              <span>2x Menu Tajine Signature</span>
+              <span class="fw-bold text-info">180 MAD</span>
+            </div>
+            <div class="d-flex justify-content-between small py-1">
+              <span>1x Citronnade Menthe Fraîche</span>
+              <span class="fw-bold text-info">25 MAD</span>
+            </div>
+            <div class="border-top border-secondary mt-2 pt-2 d-flex justify-content-between fw-bold">
+              <span>Total</span>
+              <span class="brand-accent">205 MAD</span>
+            </div>
           </div>
+          <p class="small text-slate-muted mb-0" data-i18n="modal1_note">Commande directe par QR code, suivi de préparation en cuisine et export comptable journalier.</p>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Modal 3: Laravel -->
-    <div
-      class="modal fade modal-slate"
-      id="modalLaravel"
-      tabindex="-1"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title fw-bold">
-              <i class="bi bi-database-gear brand-accent me-2"></i
-              ><span data-i18n="card3_title"
-                >Architecture Laravel &amp; IA</span
-              >
-            </h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <div class="mockup-window mb-3 small">
-              <div class="mb-2">
-                <span class="badge bg-primary me-1">1. Sécurité</span>
-                Protection CSRF, chiffrement des accès &amp; politiques de rôles
-              </div>
-              <div class="mb-2">
-                <span class="badge bg-info text-dark me-1">2. Données</span>
-                Base MySQL 8.4 normalisée avec sauvegardes automatisées
-              </div>
-              <div>
-                <span class="badge bg-success me-1">3. Flux IA</span> Synthèse
-                intelligente des demandes et routage prioritaire
-              </div>
+  <!-- Modal 2: Clinic -->
+  <div class="modal fade modal-slate" id="modalClinic" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-heart-pulse brand-accent me-2"></i><span data-i18n="card2_title">Cliniques &amp; Tableaux de Bord</span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mockup-window mb-3">
+            <div class="row g-2 text-center mb-3">
+              <div class="col-4"><div class="p-2 bg-dark rounded border border-secondary"><div class="fw-bold text-info">18</div><small class="text-slate-muted">RDV Jour</small></div></div>
+              <div class="col-4"><div class="p-2 bg-dark rounded border border-secondary"><div class="fw-bold text-warning">3</div><small class="text-slate-muted">En attente</small></div></div>
+              <div class="col-4"><div class="p-2 bg-dark rounded border border-secondary"><div class="fw-bold text-success">15</div><small class="text-slate-muted">Clôturés</small></div></div>
             </div>
-            <p class="small text-slate-muted mb-0" data-i18n="modal3_note">
-              Architecture PHP 8.3 &amp; Laravel 13 conçue pour la pérennité, la
-              rapidité et l'indépendance technique.
-            </p>
+            <div class="small d-flex justify-content-between align-items-center py-1 border-bottom border-secondary">
+              <span>09:30 — Dossier #409 (Consultation)</span>
+              <span class="badge bg-info text-dark">Confirmé</span>
+            </div>
+            <div class="small d-flex justify-content-between align-items-center pt-2">
+              <span>10:15 — Dossier #410 (Contrôle)</span>
+              <span class="badge bg-warning text-dark">Accueil</span>
+            </div>
           </div>
+          <p class="small text-slate-muted mb-0" data-i18n="modal2_note">Gestion des accès par rôle (médecin / secrétariat) avec détection automatique des conflits horaires.</p>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Bootstrap 5.3 JS Bundle -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-      defer
-    ></script>
+  <!-- Modal 3: Laravel -->
+  <div class="modal fade modal-slate" id="modalLaravel" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-database-gear brand-accent me-2"></i><span data-i18n="card3_title">Architecture Laravel &amp; IA</span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mockup-window mb-3 small">
+            <div class="mb-2"><span class="badge bg-primary me-1">1. Sécurité</span> Protection CSRF, chiffrement des accès &amp; politiques de rôles</div>
+            <div class="mb-2"><span class="badge bg-info text-dark me-1">2. Données</span> Base MySQL 8.4 normalisée avec sauvegardes automatisées</div>
+            <div><span class="badge bg-success me-1">3. Flux IA</span> Synthèse intelligente des demandes et routage prioritaire</div>
+          </div>
+          <p class="small text-slate-muted mb-0" data-i18n="modal3_note">Architecture PHP 8.3 &amp; Laravel 13 conçue pour la pérennité, la rapidité et l'indépendance technique.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    <!-- Trilingual Dictionary & Form Logic -->
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const i18n = {
-          fr: {
-            dir: "ltr",
-            nav_about: "À propos",
-            nav_solutions: "Solutions",
-            nav_roadmap: "Feuille de route",
-            nav_contact: "Demander un devis",
-            hero_badge: "Ingénierie de Systèmes Web Métiers pour PME",
-            hero_name: "Younes Ben El Malih",
-            hero_role_prefix: "Fondateur de",
-            hero_role_title: "Concepteur de Solutions Web & Outils de Gestion",
-            hero_bio:
-              "Je me consacre à la conception d'applications web pragmatiques orientées performance, destinées à remplacer les fichiers Excel dispersés et les tâches manuelles au sein des cliniques, restaurants et PME — en alliant HTML5, Bootstrap 5, JavaScript, PHP, MySQL et Laravel à l'ingénierie assistée par l'IA.",
-            hero_cta_primary: "Démarrer un projet sur mesure",
-            hero_cta_secondary: "Découvrir les solutions",
-            sol_eyebrow: "Domaines d'intervention",
-            sol_title: "Solutions Web Métiers",
-            sol_subtitle:
-              "Cliquez sur « Aperçu interactif » pour explorer une maquette fonctionnelle de chaque interface.",
-            btn_preview: "Aperçu interactif",
-            card1_title: "Restauration & Commerce",
-            card1_desc:
-              "Menus digitaux optimisés pour la conversion, parcours de réservation fluides et portails de commande en temps réel pour fidéliser votre clientèle locale.",
-            card2_title: "Cliniques & Tableaux de Bord",
-            card2_desc:
-              "Interfaces d'administration claires offrant aux dirigeants et cabinets médicaux une visibilité instantanée sur les rendez-vous, les stocks et les dossiers clients.",
-            card3_title: "Architecture Laravel & IA",
-            card3_desc:
-              "Conception de bases de données MySQL et logique serveur sécurisée sous PHP 8 et Laravel, accélérée par des flux d'ingénierie assistés par IA.",
-            road_title: "Feuille de Route des Déploiements",
-            road_sub: "Systèmes commerciaux Nun-Labs en cours de réalisation :",
-            road_item1: "01. Portail Restauration (En cours)",
-            road_item2: "02. Tableau de Bord Clinique (Planifié)",
-            road_item3: "03. Système de Gestion Laravel (À venir)",
-            form_eyebrow: "Lancer un projet",
-            form_title: "Cadrage de Votre Système Web",
-            form_sub:
-              "Décrivez vos besoins opérationnels ci-dessous pour générer une fiche de cadrage prête à envoyer via Gmail.",
-            lbl_name: "Nom complet *",
-            ph_name: "Ex. Dr. Karim Alami",
-            lbl_sector: "Secteur d'activité *",
-            opt_clinic: "Clinique / Cabinet Médical",
-            opt_restaurant: "Restaurant / Café",
-            opt_retail: "Commerce / Boutique en ligne",
-            opt_custom: "Tableau de bord sur mesure",
-            lbl_phone: "Numéro WhatsApp / Téléphone *",
-            lbl_timeline: "Échéance souhaitée",
-            opt_urgent: "Prioritaire (2 à 3 semaines)",
-            opt_standard: "Standard (1 à 2 mois)",
-            opt_planning: "Étude et conseil",
-            lbl_details: "Processus actuel et fonctionnalités souhaitées *",
-            ph_details:
-              "Précisez les tâches à automatiser (prise de rendez-vous, menu digital, suivi de stock)...",
-            btn_generate_brief: "Préparer la demande",
-            brief_ready_title: "Fiche de cadrage prête pour l'envoi !",
-            btn_dispatch_gmail: "Envoyer via Gmail",
-            btn_dispatch_app: "App Messagerie",
-            btn_copy_brief: "Copier",
-            footer_rights: "Tous droits réservés.",
-            modal1_note:
-              "Commande directe par QR code, suivi de préparation en cuisine et export comptable journalier.",
-            modal2_note:
-              "Gestion des accès par rôle (médecin / secrétariat) avec détection automatique des conflits horaires.",
-            modal3_note:
-              "Architecture PHP 8.3 & Laravel 13 conçue pour la pérennité, la rapidité et l'indépendance technique.",
-            err_required:
-              "Veuillez renseigner tous les champs obligatoires (nom, numéro WhatsApp et description de 10 caractères minimum).",
-          },
-          ar: {
-            dir: "rtl",
-            nav_about: "نبذة عني",
-            nav_solutions: "الحلول البرمجية",
-            nav_roadmap: "خارطة المشاريع",
-            nav_contact: "اطلب نظامك",
-            hero_badge: "هندسة أنظمة الويب المؤسسية للشركات الصغيرة والمتوسطة",
-            hero_name: "يونس بالمليح",
-            hero_role_prefix: "مؤسس",
-            hero_role_title: "مطور أنظمة الويب التجارية ولوحات التحكم الإدارية",
-            hero_bio:
-              "أركز على تصميم وتطوير أنظمة ويب عملية موجهة لرفع كفاءة التشغيل، تستبدل الجداول المبعثرة والعمل اليدوي في العيادات والمطاعم والشركات الصغيرة والمتوسطة — بالجمع بين HTML5 و Bootstrap 5 و JavaScript و PHP و MySQL و Laravel ومنهجيات الهندسة المدعومة بالذكاء الاصطناعي.",
-            hero_cta_primary: "ابدأ مشروعك المخصص",
-            hero_cta_secondary: "استكشف الحلول",
-            sol_eyebrow: "مجالات التخصص",
-            sol_title: "الحلول البرمجية للأعمال",
-            sol_subtitle:
-              "اضغط على «معاينة تفاعلية» لاستعراض نموذج عملي لواجهة كل نظام.",
-            btn_preview: "معاينة تفاعلية",
-            card1_title: "أنظمة المطاعم والتجارة",
-            card1_desc:
-              "قوائم رقمية عالية التحويل، مسارات حجز سلسة، وبوابات إدارة طلبات لحظية مصممة لتحويل الزوار إلى عملاء دائمين.",
-            card2_title: "العيادات ولوحات التحكم",
-            card2_desc:
-              "واجهات إدارة واضحة تمنح مديري العيادات وأصحاب المشاريع رؤية فورية للمواعيد، المخزون، وسجلات العملاء المنظمة.",
-            card3_title: "هندسة Laravel والذكاء الاصطناعي",
-            card3_desc:
-              "تصميم قواعد بيانات MySQL ومنطق خادم آمن بـ PHP 8 و Laravel، مدعوماً بتدفقات عمل ذكية لتسريع الإنجاز وضمان الجودة.",
-            road_title: "خارطة إطلاق الأنظمة",
-            road_sub: "مشاريع Nun-Labs التجارية قيد التطوير والتنفيذ:",
-            road_item1: "01. بوابة طلبات المطاعم (قيد التنفيذ)",
-            road_item2: "02. لوحة إدارة العيادات (مخطط له)",
-            road_item3: "03. نظام إدارة متكامل بـ Laravel (قادم)",
-            form_eyebrow: "ابدأ مشروعك",
-            form_title: "تحديد متطلبات نظامك البرمجي",
-            form_sub:
-              "اشرح سير عملك الحالي أدناه لتجهيز ملخص تقني جاهز للإرسال المباشر عبر Gmail.",
-            lbl_name: "الاسم الكامل *",
-            ph_name: "مثال: د. كريم العلمي",
-            lbl_sector: "القطاع التجاري *",
-            opt_clinic: "عيادة / مركز طبي",
-            opt_restaurant: "مطعم / مقهى",
-            opt_retail: "متجر / تجارة إلكترونية",
-            opt_custom: "لوحة تحكم إدارية مخصصة",
-            lbl_phone: "رقم الواتساب أو الهاتف *",
-            lbl_timeline: "الإطار الزمني المستهدف",
-            opt_urgent: "عاجل (أسبوعان إلى 3 أسابيع)",
-            opt_standard: "قياسي (شهر إلى شهرين)",
-            opt_planning: "دراسة واستشارة تقنية",
-            lbl_details: "سير العمل الحالي والوظائف المطلوبة *",
-            ph_details:
-              "حدد العمليات التي ترغب في أتمتتها (حجز المواعيد، قائمة رقمية، تتبع المخزون)...",
-            btn_generate_brief: "تجهيز ملخص الطلب",
-            brief_ready_title: "تم تجهيز ملخص مشروعك بنجاح!",
-            btn_dispatch_gmail: "إرسال عبر Gmail",
-            btn_dispatch_app: "تطبيق البريد",
-            btn_copy_brief: "نسخ الملخص",
-            footer_rights: "جميع الحقوق محفوظة.",
-            modal1_note:
-              "يشمل الطلب المباشر عبر رمز QR، شاشة متابعة المطبخ، وتصدير التقارير المالية اليومية.",
-            modal2_note:
-              "إدارة الصلاحيات حسب الدور (طبيب / استقبال) مع منع تضارب المواعيد تلقائياً.",
-            modal3_note:
-              "بنية PHP 8.3 و Laravel 13 مصممة للاستقرار والسرعة وقابلية التوسع دون قيود.",
-            err_required:
-              "يرجى تعبئة جميع الحقول الإلزامية (الاسم، رقم الواتساب، ووصف لا يقل عن 10 أحرف).",
-          },
-          en: {
-            dir: "ltr",
-            nav_about: "About",
-            nav_solutions: "Solutions",
-            nav_roadmap: "Roadmap",
-            nav_contact: "Request Quote",
-            hero_badge: "Business Web Systems Engineering for SMEs",
-            hero_name: "Younes Ben El Malih",
-            hero_role_prefix: "Founder of",
-            hero_role_title:
-              "Business Web Systems & Operations Tools Developer",
-            hero_bio:
-              "I focus on engineering pragmatic, performance-driven web applications designed to replace scattered spreadsheets and manual workflows in clinics, restaurants, and SMEs—combining HTML5, Bootstrap 5, JavaScript, PHP, MySQL, and Laravel with AI-assisted engineering.",
-            hero_cta_primary: "Start a Custom Project",
-            hero_cta_secondary: "Explore Solutions",
-            sol_eyebrow: "Core Capabilities",
-            sol_title: "Business Web Solutions",
-            sol_subtitle:
-              'Click "Interactive Preview" on any card to inspect a functional layout mockup.',
-            btn_preview: "Interactive Preview",
-            card1_title: "Hospitality & Retail Systems",
-            card1_desc:
-              "Conversion-focused digital menus, streamlined booking flows, and real-time order portals built to turn local traffic into repeat customers.",
-            card2_title: "Clinics & Admin Dashboards",
-            card2_desc:
-              "Clear administrative interfaces giving clinic directors and business owners instant visibility into appointments, inventory, and client records.",
-            card3_title: "Laravel & AI Architecture",
-            card3_desc:
-              "Normalized MySQL databases and secure server logic built with PHP 8 and Laravel, accelerated by AI-assisted engineering workflows.",
-            road_title: "Deployment Roadmap",
-            road_sub:
-              "Nun-Labs commercial systems currently in active development:",
-            road_item1: "01. Restaurant Ordering Portal (In Progress)",
-            road_item2: "02. Clinic Admin Dashboard (Planned)",
-            road_item3: "03. Laravel Management System (Upcoming)",
-            form_eyebrow: "Start a Project",
-            form_title: "Scope Your Web System",
-            form_sub:
-              "Describe your operational workflow below to generate a structured project brief ready to send via Gmail.",
-            lbl_name: "Full Name *",
-            ph_name: "e.g., Dr. Karim Alami",
-            lbl_sector: "Business Sector *",
-            opt_clinic: "Clinic / Medical Practice",
-            opt_restaurant: "Restaurant / Cafe",
-            opt_retail: "Retail / E-Commerce Store",
-            opt_custom: "Custom Admin Dashboard",
-            lbl_phone: "WhatsApp / Phone Number *",
-            lbl_timeline: "Target Timeline",
-            opt_urgent: "Priority (2 to 3 Weeks)",
-            opt_standard: "Standard (1 to 2 Months)",
-            opt_planning: "Scoping & Consultation",
-            lbl_details: "Current Workflow & Desired Features *",
-            ph_details:
-              "Specify processes to automate (appointment scheduling, digital menu, inventory tracking)...",
-            btn_generate_brief: "Prepare Project Brief",
-            brief_ready_title: "Your structured project brief is ready!",
-            btn_dispatch_gmail: "Send via Gmail",
-            btn_dispatch_app: "Mail App",
-            btn_copy_brief: "Copy Brief",
-            footer_rights: "All rights reserved.",
-            modal1_note:
-              "Includes QR table ordering, kitchen preparation queue, and daily revenue export.",
-            modal2_note:
-              "Role-based access control (doctor / reception) with automated scheduling conflict checks.",
-            modal3_note:
-              "PHP 8.3 & Laravel 13 architecture engineered for long-term stability, speed, and full ownership.",
-            err_required:
-              "Please complete all required fields (Name, WhatsApp number, and at least 10 characters in description).",
-          },
-        };
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
 
-        let currentLang = "fr";
-        const langButtons = document.querySelectorAll(".lang-btn");
-
-        function setLanguage(lang) {
-          currentLang = lang;
-          const dict = i18n[lang];
-          const htmlEl = document.documentElement;
-          htmlEl.lang = lang;
-          htmlEl.dir = dict.dir;
-
-          langButtons.forEach((btn) => {
-            btn.classList.toggle(
-              "active",
-              btn.getAttribute("data-lang") === lang,
-            );
-          });
-
-          document.querySelectorAll("[data-i18n]").forEach((el) => {
-            const key = el.getAttribute("data-i18n");
-            if (dict[key]) {
-              el.textContent = dict[key];
-            }
-          });
-
-          // Update input placeholders dynamically
-          document.getElementById("clientName").placeholder = dict.ph_name;
-          document.getElementById("projectDetails").placeholder =
-            dict.ph_details;
+  <!-- Trilingual Dictionary & Form Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const i18n = {
+        fr: {
+          dir: 'ltr',
+          nav_about: 'À propos',
+          nav_solutions: 'Solutions',
+          nav_roadmap: 'Feuille de route',
+          nav_contact: 'Demander un devis',
+          hero_badge: 'Ingénierie de Systèmes Web Métiers pour PME',
+          hero_name: 'Younes Ben El Malih',
+          hero_role_prefix: 'Fondateur de',
+          hero_role_title: 'Concepteur de Solutions Web & Outils de Gestion',
+          hero_bio: "Je me consacre à la conception d'applications web pragmatiques orientées performance, destinées à remplacer les fichiers Excel dispersés et les tâches manuelles au sein des cliniques, restaurants et PME — en alliant HTML5, Bootstrap 5, JavaScript, PHP, MySQL et Laravel à l'ingénierie assistée par l'IA.",
+          hero_cta_primary: 'Démarrer un projet sur mesure',
+          hero_cta_secondary: 'Découvrir les solutions',
+          sol_eyebrow: "Domaines d'intervention",
+          sol_title: 'Solutions Web Métiers',
+          sol_subtitle: 'Cliquez sur « Aperçu interactif » pour explorer une maquette fonctionnelle de chaque interface.',
+          btn_preview: 'Aperçu interactif',
+          card1_title: 'Restauration & Commerce',
+          card1_desc: 'Menus digitaux optimisés pour la conversion, parcours de réservation fluides et portails de commande en temps réel pour fidéliser votre clientèle locale.',
+          card2_title: 'Cliniques & Tableaux de Bord',
+          card2_desc: "Interfaces d'administration claires offrant aux dirigeants et cabinets médicaux une visibilité instantanée sur les rendez-vous, les stocks et les dossiers clients.",
+          card3_title: 'Architecture Laravel & IA',
+          card3_desc: "Conception de bases de données MySQL et logique serveur sécurisée sous PHP 8 et Laravel, accélérée par des flux d'ingénierie assistés par IA.",
+          road_title: 'Feuille de Route des Déploiements',
+          road_sub: 'Systèmes commerciaux Nun-Labs en cours de réalisation :',
+          road_item1: '01. Portail Restauration (En cours)',
+          road_item2: '02. Tableau de Bord Clinique (Planifié)',
+          road_item3: '03. Système de Gestion Laravel (À venir)',
+          form_eyebrow: 'Lancer un projet',
+          form_title: 'Cadrage de Votre Système Web',
+          form_sub: 'Décrivez vos besoins opérationnels ci-dessous pour générer une fiche de cadrage prête à envoyer via Gmail.',
+          lbl_name: 'Nom complet *',
+          ph_name: 'Ex. Dr. Karim Alami',
+          lbl_sector: "Secteur d'activité *",
+          opt_clinic: 'Clinique / Cabinet Médical',
+          opt_restaurant: 'Restaurant / Café',
+          opt_retail: 'Commerce / Boutique en ligne',
+          opt_custom: 'Tableau de bord sur mesure',
+          lbl_phone: 'Numéro WhatsApp / Téléphone *',
+          lbl_timeline: 'Échéance souhaitée',
+          opt_urgent: 'Prioritaire (2 à 3 semaines)',
+          opt_standard: 'Standard (1 à 2 mois)',
+          opt_planning: 'Étude et conseil',
+          lbl_details: 'Processus actuel et fonctionnalités souhaitées *',
+          ph_details: 'Précisez les tâches à automatiser (prise de rendez-vous, menu digital, suivi de stock)...',
+          btn_generate_brief: 'Préparer la demande',
+          brief_ready_title: "Fiche de cadrage prête pour l'envoi !",
+          btn_dispatch_gmail: 'Envoyer via Gmail',
+          btn_dispatch_app: 'App Messagerie',
+          btn_copy_brief: 'Copier',
+          footer_rights: 'Tous droits réservés.',
+          modal1_note: 'Commande directe par QR code, suivi de préparation en cuisine et export comptable journalier.',
+          modal2_note: 'Gestion des accès par rôle (médecin / secrétariat) avec détection automatique des conflits horaires.',
+          modal3_note: "Architecture PHP 8.3 & Laravel 13 conçue pour la pérennité, la rapidité et l'indépendance technique.",
+          err_required: 'Veuillez renseigner tous les champs obligatoires (nom, numéro WhatsApp et description de 10 caractères minimum).'
+        },
+        ar: {
+          dir: 'rtl',
+          nav_about: 'نبذة عني',
+          nav_solutions: 'الحلول البرمجية',
+          nav_roadmap: 'خارطة المشاريع',
+          nav_contact: 'اطلب نظامك',
+          hero_badge: 'هندسة أنظمة الويب المؤسسية للشركات الصغيرة والمتوسطة',
+          hero_name: 'يونس بالمليح',
+          hero_role_prefix: 'مؤسس',
+          hero_role_title: 'مطور أنظمة الويب التجارية ولوحات التحكم الإدارية',
+          hero_bio: 'أركز على تصميم وتطوير أنظمة ويب عملية موجهة لرفع كفاءة التشغيل، تستبدل الجداول المبعثرة والعمل اليدوي في العيادات والمطاعم والشركات الصغيرة والمتوسطة — بالجمع بين HTML5 و Bootstrap 5 و JavaScript و PHP و MySQL و Laravel ومنهجيات الهندسة المدعومة بالذكاء الاصطناعي.',
+          hero_cta_primary: 'ابدأ مشروعك المخصص',
+          hero_cta_secondary: 'استكشف الحلول',
+          sol_eyebrow: 'مجالات التخصص',
+          sol_title: 'الحلول البرمجية للأعمال',
+          sol_subtitle: 'اضغط على «معاينة تفاعلية» لاستعراض نموذج عملي لواجهة كل نظام.',
+          btn_preview: 'معاينة تفاعلية',
+          card1_title: 'أنظمة المطاعم والتجارة',
+          card1_desc: 'قوائم رقمية عالية التحويل، مسارات حجز سلسة، وبوابات إدارة طلبات لحظية مصممة لتحويل الزوار إلى عملاء دائمين.',
+          card2_title: 'العيادات ولوحات التحكم',
+          card2_desc: 'واجهات إدارة واضحة تمنح مديري العيادات وأصحاب المشاريع رؤية فورية للمواعيد، المخزون، وسجلات العملاء المنظمة.',
+          card3_title: 'هندسة Laravel والذكاء الاصطناعي',
+          card3_desc: 'تصميم قواعد بيانات MySQL ومنطق خادم آمن بـ PHP 8 و Laravel، مدعوماً بتدفقات عمل ذكية لتسريع الإنجاز وضمان الجودة.',
+          road_title: 'خارطة إطلاق الأنظمة',
+          road_sub: 'مشاريع Nun-Labs التجارية قيد التطوير والتنفيذ:',
+          road_item1: '01. بوابة طلبات المطاعم (قيد التنفيذ)',
+          road_item2: '02. لوحة إدارة العيادات (مخطط له)',
+          road_item3: '03. نظام إدارة متكامل بـ Laravel (قادم)',
+          form_eyebrow: 'ابدأ مشروعك',
+          form_title: 'تحديد متطلبات نظامك البرمجي',
+          form_sub: 'اشرح سير عملك الحالي أدناه لتجهيز ملخص تقني جاهز للإرسال المباشر عبر Gmail.',
+          lbl_name: 'الاسم الكامل *',
+          ph_name: 'مثال: د. كريم العلمي',
+          lbl_sector: 'القطاع التجاري *',
+          opt_clinic: 'عيادة / مركز طبي',
+          opt_restaurant: 'مطعم / مقهى',
+          opt_retail: 'متجر / تجارة إلكترونية',
+          opt_custom: 'لوحة تحكم إدارية مخصصة',
+          lbl_phone: 'رقم الواتساب أو الهاتف *',
+          lbl_timeline: 'الإطار الزمني المستهدف',
+          opt_urgent: 'عاجل (أسبوعان إلى 3 أسابيع)',
+          opt_standard: 'قياسي (شهر إلى شهرين)',
+          opt_planning: 'دراسة واستشارة تقنية',
+          lbl_details: 'سير العمل الحالي والوظائف المطلوبة *',
+          ph_details: 'حدد العمليات التي ترغب في أتمتتها (حجز المواعيد، قائمة رقمية، تتبع المخزون)...',
+          btn_generate_brief: 'تجهيز ملخص الطلب',
+          brief_ready_title: 'تم تجهيز ملخص مشروعك بنجاح!',
+          btn_dispatch_gmail: 'إرسال عبر Gmail',
+          btn_dispatch_app: 'تطبيق البريد',
+          btn_copy_brief: 'نسخ الملخص',
+          footer_rights: 'جميع الحقوق محفوظة.',
+          modal1_note: 'يشمل الطلب المباشر عبر رمز QR، شاشة متابعة المطبخ، وتصدير التقارير المالية اليومية.',
+          modal2_note: 'إدارة الصلاحيات حسب الدور (طبيب / استقبال) مع منع تضارب المواعيد تلقائياً.',
+          modal3_note: 'بنية PHP 8.3 و Laravel 13 مصممة للاستقرار والسرعة وقابلية التوسع دون قيود.',
+          err_required: 'يرجى تعبئة جميع الحقول الإلزامية (الاسم، رقم الواتساب، ووصف لا يقل عن 10 أحرف).'
+        },
+        en: {
+          dir: 'ltr',
+          nav_about: 'About',
+          nav_solutions: 'Solutions',
+          nav_roadmap: 'Roadmap',
+          nav_contact: 'Request Quote',
+          hero_badge: 'Business Web Systems Engineering for SMEs',
+          hero_name: 'Younes Ben El Malih',
+          hero_role_prefix: 'Founder of',
+          hero_role_title: 'Business Web Systems & Operations Tools Developer',
+          hero_bio: 'I focus on engineering pragmatic, performance-driven web applications designed to replace scattered spreadsheets and manual workflows in clinics, restaurants, and SMEs—combining HTML5, Bootstrap 5, JavaScript, PHP, MySQL, and Laravel with AI-assisted engineering.',
+          hero_cta_primary: 'Start a Custom Project',
+          hero_cta_secondary: 'Explore Solutions',
+          sol_eyebrow: 'Core Capabilities',
+          sol_title: 'Business Web Solutions',
+          sol_subtitle: 'Click "Interactive Preview" on any card to inspect a functional layout mockup.',
+          btn_preview: 'Interactive Preview',
+          card1_title: 'Hospitality & Retail Systems',
+          card1_desc: 'Conversion-focused digital menus, streamlined booking flows, and real-time order portals built to turn local traffic into repeat customers.',
+          card2_title: 'Clinics & Admin Dashboards',
+          card2_desc: 'Clear administrative interfaces giving clinic directors and business owners instant visibility into appointments, inventory, and client records.',
+          card3_title: 'Laravel & AI Architecture',
+          card3_desc: 'Normalized MySQL databases and secure server logic built with PHP 8 and Laravel, accelerated by AI-assisted engineering workflows.',
+          road_title: 'Deployment Roadmap',
+          road_sub: 'Nun-Labs commercial systems currently in active development:',
+          road_item1: '01. Restaurant Ordering Portal (In Progress)',
+          road_item2: '02. Clinic Admin Dashboard (Planned)',
+          road_item3: '03. Laravel Management System (Upcoming)',
+          form_eyebrow: 'Start a Project',
+          form_title: 'Scope Your Web System',
+          form_sub: 'Describe your operational workflow below to generate a structured project brief ready to send via Gmail.',
+          lbl_name: 'Full Name *',
+          ph_name: 'e.g., Dr. Karim Alami',
+          lbl_sector: 'Business Sector *',
+          opt_clinic: 'Clinic / Medical Practice',
+          opt_restaurant: 'Restaurant / Cafe',
+          opt_retail: 'Retail / E-Commerce Store',
+          opt_custom: 'Custom Admin Dashboard',
+          lbl_phone: 'WhatsApp / Phone Number *',
+          lbl_timeline: 'Target Timeline',
+          opt_urgent: 'Priority (2 to 3 Weeks)',
+          opt_standard: 'Standard (1 to 2 Months)',
+          opt_planning: 'Scoping & Consultation',
+          lbl_details: 'Current Workflow & Desired Features *',
+          ph_details: 'Specify processes to automate (appointment scheduling, digital menu, inventory tracking)...',
+          btn_generate_brief: 'Prepare Project Brief',
+          brief_ready_title: 'Your structured project brief is ready!',
+          btn_dispatch_gmail: 'Send via Gmail',
+          btn_dispatch_app: 'Mail App',
+          btn_copy_brief: 'Copy Brief',
+          footer_rights: 'All rights reserved.',
+          modal1_note: 'Includes QR table ordering, kitchen preparation queue, and daily revenue export.',
+          modal2_note: 'Role-based access control (doctor / reception) with automated scheduling conflict checks.',
+          modal3_note: 'PHP 8.3 & Laravel 13 architecture engineered for long-term stability, speed, and full ownership.',
+          err_required: 'Please complete all required fields (Name, WhatsApp number, and at least 10 characters in description).'
         }
+      };
+
+      let currentLang = 'fr';
+      const langButtons = document.querySelectorAll('.lang-btn');
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        const dict = i18n[lang];
+        const htmlEl = document.documentElement;
+        htmlEl.lang = lang;
+        htmlEl.dir = dict.dir;
 
         langButtons.forEach((btn) => {
-          btn.addEventListener("click", () =>
-            setLanguage(btn.getAttribute("data-lang")),
-          );
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
         });
 
-        // Form Handling (XSS-Safe + Direct Gmail Web URL)
-        const leadForm = document.getElementById("leadCaptureForm");
-        const errorAlert = document.getElementById("formErrorAlert");
-        const successCard = document.getElementById("formSuccessCard");
-        const briefOutput = document.getElementById("formattedBriefOutput");
-        const gmailDispatchBtn = document.getElementById("gmailWebDispatchBtn");
-        const defaultMailDispatchBtn = document.getElementById(
-          "defaultMailDispatchBtn",
-        );
-        const copyBriefBtn = document.getElementById("copyBriefBtn");
-        const quickCopyEmailBtn = document.getElementById("quickCopyEmailBtn");
-
-        leadForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          errorAlert.classList.add("d-none");
-
-          const name = document.getElementById("clientName").value.trim();
-          const sectorSelect = document.getElementById("businessType");
-          const sector = sectorSelect.options[sectorSelect.selectedIndex].text;
-          const phone = document.getElementById("clientWhatsapp").value.trim();
-          const timelineSelect = document.getElementById("projectTimeline");
-          const timeline =
-            timelineSelect.options[timelineSelect.selectedIndex].text;
-          const details = document
-            .getElementById("projectDetails")
-            .value.trim();
-
-          if (name.length < 2 || phone.length < 6 || details.length < 10) {
-            errorAlert.textContent = i18n[currentLang].err_required;
-            errorAlert.classList.remove("d-none");
-            return;
-          }
-
-          const briefText =
-            `=== NUN-LABS — DEMANDE DE PROJET (${currentLang.toUpperCase()}) ===\n` +
-            `Client : ${name}\n` +
-            `Secteur : ${sector}\n` +
-            `WhatsApp : ${phone}\n` +
-            `Échéance : ${timeline}\n` +
-            `Besoins : ${details}`;
-
-          // Security: textContent prevents XSS injection
-          briefOutput.textContent = briefText;
-
-          const subject = encodeURIComponent(
-            `Nun-Labs Projet — ${sector} (${name})`,
-          );
-          const body = encodeURIComponent(briefText);
-
-          // Direct Gmail Web Compose Link
-          gmailDispatchBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=nunlabs.ma@gmail.com&su=${subject}&body=${body}`;
-          // Standard mailto fallback
-          defaultMailDispatchBtn.href = `mailto:nunlabs.ma@gmail.com?subject=${subject}&body=${body}`;
-
-          successCard.classList.remove("d-none");
-          successCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-
-        copyBriefBtn.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(briefOutput.textContent);
-            copyBriefBtn.innerHTML = '<i class="bi bi-check2 me-1"></i> OK!';
-            setTimeout(() => {
-              copyBriefBtn.innerHTML = `<i class="bi bi-clipboard-check me-1"></i> ${i18n[currentLang].btn_copy_brief}`;
-            }, 2200);
-          } catch (err) {
-            alert(briefOutput.textContent);
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
           }
         });
 
-        quickCopyEmailBtn.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText("nunlabs.ma@gmail.com");
-            quickCopyEmailBtn.innerHTML =
-              '<i class="bi bi-check2-circle me-1 text-success"></i> Copié !';
-            setTimeout(() => {
-              quickCopyEmailBtn.innerHTML =
-                '<i class="bi bi-clipboard me-1"></i> nunlabs.ma@gmail.com';
-            }, 2200);
-          } catch (err) {
-            alert("nunlabs.ma@gmail.com");
-          }
-        });
+        // Update input placeholders dynamically
+        document.getElementById('clientName').placeholder = dict.ph_name;
+        document.getElementById('projectDetails').placeholder = dict.ph_details;
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
       });
-    </script>
-  </body>
+
+      // Form Handling (XSS-Safe + Direct Gmail Web URL)
+      const leadForm = document.getElementById('leadCaptureForm');
+      const errorAlert = document.getElementById('formErrorAlert');
+      const successCard = document.getElementById('formSuccessCard');
+      const briefOutput = document.getElementById('formattedBriefOutput');
+      const gmailDispatchBtn = document.getElementById('gmailWebDispatchBtn');
+      const defaultMailDispatchBtn = document.getElementById('defaultMailDispatchBtn');
+      const copyBriefBtn = document.getElementById('copyBriefBtn');
+      const quickCopyEmailBtn = document.getElementById('quickCopyEmailBtn');
+
+      leadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorAlert.classList.add('d-none');
+
+        const name = document.getElementById('clientName').value.trim();
+        const sectorSelect = document.getElementById('businessType');
+        const sector = sectorSelect.options[sectorSelect.selectedIndex].text;
+        const phone = document.getElementById('clientWhatsapp').value.trim();
+        const timelineSelect = document.getElementById('projectTimeline');
+        const timeline = timelineSelect.options[timelineSelect.selectedIndex].text;
+        const details = document.getElementById('projectDetails').value.trim();
+
+        if (name.length < 2 || phone.length < 6 || details.length < 10) {
+          errorAlert.textContent = i18n[currentLang].err_required;
+          errorAlert.classList.remove('d-none');
+          return;
+        }
+
+        const briefText =
+          `=== NUN-LABS — DEMANDE DE PROJET (${currentLang.toUpperCase()}) ===\n` +
+          `Client : ${name}\n` +
+          `Secteur : ${sector}\n` +
+          `WhatsApp : ${phone}\n` +
+          `Échéance : ${timeline}\n` +
+          `Besoins : ${details}`;
+
+        // Security: textContent prevents XSS injection
+        briefOutput.textContent = briefText;
+
+        const subject = encodeURIComponent(`Nun-Labs Projet — ${sector} (${name})`);
+        const body = encodeURIComponent(briefText);
+
+        // Direct Gmail Web Compose Link
+        gmailDispatchBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=nunlabs.ma@gmail.com&su=${subject}&body=${body}`;
+        // Standard mailto fallback
+        defaultMailDispatchBtn.href = `mailto:nunlabs.ma@gmail.com?subject=${subject}&body=${body}`;
+
+        successCard.classList.remove('d-none');
+        successCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      copyBriefBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(briefOutput.textContent);
+          copyBriefBtn.innerHTML = '<i class="bi bi-check2 me-1"></i> OK!';
+          setTimeout(() => {
+            copyBriefBtn.innerHTML = `<i class="bi bi-clipboard-check me-1"></i> ${i18n[currentLang].btn_copy_brief}`;
+          }, 2200);
+        } catch (err) {
+          alert(briefOutput.textContent);
+        }
+      });
+
+      quickCopyEmailBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('nunlabs.ma@gmail.com');
+          quickCopyEmailBtn.innerHTML = '<i class="bi bi-check2-circle me-1 text-success"></i> Copié !';
+          setTimeout(() => {
+            quickCopyEmailBtn.innerHTML = '<i class="bi bi-clipboard me-1"></i> nunlabs.ma@gmail.com';
+          }, 2200);
+        } catch (err) {
+          alert('nunlabs.ma@gmail.com');
+        }
+      });
+    });
+  </script>
+</body>
 </html>
